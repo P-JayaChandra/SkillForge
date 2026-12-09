@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<div class="auth-wrap"><form method="post" class="panel form-panel">{% csrf_token %}<div class="eyebrow">START LEARNING</div><h1>Create your account</h1>{{ form.as_p }}<button class="button">Create account</button><p class="muted">Already registered? <a href="/accounts/login/">Sign in</a></p></form></div>{% endblock %}

@@ -1,0 +1,10 @@
+SkillForge source line report
+============================
+Counted extensions: .py, .js, .css, .html
+Files counted: 1623
+Physical source lines: 171720
+
+Note: generated_extensions/ contains generated, standalone service scaffolds.
+These are not wired into Django URLs or production workflows automatically.
+Review, integrate, and test them before production use.
+Blank lines and comments are included in this physical line count.
