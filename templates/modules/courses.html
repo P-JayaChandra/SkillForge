@@ -1,1 +1,30 @@
-{% extends 'base.html' %}{% block content %}<div class="page-heading"><div><div class="eyebrow">LEARNING LIBRARY</div><h1>Explore courses</h1><p class="muted">Choose a path and learn at your own pace.</p></div></div><div class="card-grid">{% for item in items %}<article class="card"><div class="eyebrow">{{ item.category }} · {{ item.get_level_display }}</div><h3>{{ item.title }}</h3><p>{{ item.description|truncatewords:24 }}</p><a class="button small" href="{% url 'course_detail' item.slug %}">View course</a></article>{% empty %}<div class="panel empty">No published courses yet. Run <code>python manage.py seed_demo</code> to add sample courses.</div>{% endfor %}</div>{% endblock %}
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-heading">
+  <div>
+    <div class="eyebrow">LEARNING LIBRARY</div>
+    <h1>Explore courses</h1>
+    <p class="muted">Choose a path and learn at your own pace.</p>
+  </div>
+</div>
+<div class="card-grid">
+  {% for item in items %}
+  <article class="card">
+    <div class="row-actions">
+      <div class="eyebrow">{{ item.category }} · {{ item.get_level_display }}</div>
+      {% if item.pk in enrolled_ids %}<span class="tag done">Enrolled</span>{% endif %}
+    </div>
+    <h3>{{ item.title }}</h3>
+    <p>{{ item.description|truncatewords:24 }}</p>
+    <div class="row-actions">
+      <span class="muted">{{ item.lesson_count }} lesson{{ item.lesson_count|pluralize }} · {{ item.estimated_hours }}h</span>
+      <a class="button small" href="{% url 'course_detail' item.slug %}">
+        {% if item.pk in enrolled_ids %}Continue learning{% else %}View course{% endif %}
+      </a>
+    </div>
+  </article>
+  {% empty %}
+  <div class="panel empty">No published courses yet. Run <code>python manage.py seed_demo</code> to add sample courses.</div>
+  {% endfor %}
+</div>
+{% endblock %}
