@@ -1,1 +1,73 @@
-{% extends 'base.html' %}{% block content %}<div class="page-heading"><div><div class="eyebrow">COURSE DETAIL</div><h1>{{ course.title }}</h1><p class="muted">{{ course.get_level_display }} · {{ course.category }} · {{ course.estimated_hours }} hours</p></div>{% if enrolled %}<span class="tag">Enrolled</span>{% else %}<form method="post" action="{% url 'course_enroll' course.slug %}">{% csrf_token %}<button class="button">Enroll now</button></form>{% endif %}</div><section class="panel"><p>{{ course.description }}</p><h2>Course lessons</h2>{% for lesson in lessons %}<div class="list-row"><strong>{{ lesson.order }}. {{ lesson.title }}</strong><span class="muted">{{ lesson.estimated_minutes }} min</span></div>{% empty %}<p class="empty">Lessons will be added by the instructor.</p>{% endfor %}</section>{% endblock %}
+{% extends 'base.html' %}
+{% block title %}{{ course.title }} · SkillForge{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div>
+    <div class="eyebrow">COURSE DETAIL</div>
+    <h1>{{ course.title }}</h1>
+    <p class="muted">{{ course.get_level_display }} · {{ course.category }} · {{ course.estimated_hours }} hours · {{ total_lessons }} lesson{{ total_lessons|pluralize }}</p>
+  </div>
+  {% if enrolled %}
+  <div class="row-actions">
+    <span class="tag done">{% if enrollment.completed %}Course completed ✓{% else %}Enrolled · {{ enrollment.progress }}%{% endif %}</span>
+    {% if next_lesson %}
+    <a class="button" href="{% url 'course_lesson' course.slug next_lesson.pk %}">
+      {% if completed_count > 0 and not enrollment.completed %}Continue learning →{% elif enrollment.completed %}Review course →{% else %}Start learning →{% endif %}
+    </a>
+    {% endif %}
+  </div>
+  {% else %}
+  <form method="post" action="{% url 'course_enroll' course.slug %}">
+    {% csrf_token %}
+    <button class="button">Enroll now</button>
+  </form>
+  {% endif %}
+</div>
+
+<section class="panel">
+  <p>{{ course.description }}</p>
+  {% if enrolled and total_lessons %}
+  <div class="progress-wrap">
+    <div class="row-actions">
+      <span class="muted">Your progress</span>
+      <span class="muted">{{ completed_count }} of {{ total_lessons }} lessons completed ({{ enrollment.progress }}%)</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" style="width: {{ enrollment.progress }}%"></div></div>
+  </div>
+  {% endif %}
+
+  <div class="panel-head">
+    <h2>Course lessons</h2>
+    {% if not enrolled %}<span class="muted">Enroll to unlock all lessons and track progress</span>{% endif %}
+  </div>
+
+  {% for lesson in lessons %}
+  <div class="list-row">
+    <div>
+      {% if enrolled or lesson.is_preview %}
+      <a class="lesson-link" href="{% url 'course_lesson' course.slug lesson.pk %}"><strong>{{ lesson.order }}. {{ lesson.title }}</strong></a>
+      {% else %}
+      <strong>{{ lesson.order }}. {{ lesson.title }}</strong>
+      {% endif %}
+      <small>{{ lesson.estimated_minutes }} min{% if lesson.is_preview and not enrolled %} · Free preview{% endif %}</small>
+    </div>
+    <div class="row-actions">
+      {% if enrolled %}
+        {% if lesson.pk in completed_ids %}
+        <span class="tag done">Completed ✓</span>
+        <a class="button secondary small" href="{% url 'course_lesson' course.slug lesson.pk %}">Review</a>
+        {% else %}
+        <a class="button small" href="{% url 'course_lesson' course.slug lesson.pk %}">Learn →</a>
+        {% endif %}
+      {% elif lesson.is_preview %}
+        <a class="button secondary small" href="{% url 'course_lesson' course.slug lesson.pk %}">Preview →</a>
+      {% else %}
+        <span class="tag">Enroll to unlock</span>
+      {% endif %}
+    </div>
+  </div>
+  {% empty %}
+  <p class="empty">Lessons will be added by the instructor.</p>
+  {% endfor %}
+</section>
+{% endblock %}
