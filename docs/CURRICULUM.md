@@ -1,0 +1,43 @@
+# SkillForge Curriculum Overview
+
+## Python Foundations (12 lessons)
+1. **Introduction to Python and How Programs Run** (20 min) — Free Preview
+2. **Variables, Data Types, and Type Conversion** (25 min)
+3. **Strings, Formatting, and Text Methods** (25 min)
+4. **Operators, Comparisons, and Boolean Logic** (25 min)
+5. **Conditional Statements: if, elif, and else** (25 min)
+6. **Loops: for, while, break, and continue** (30 min)
+7. **Functions, Parameters, Scope, and Docstrings** (30 min)
+8. **Lists, Tuples, and Comprehensions** (30 min)
+9. **Dictionaries and Sets** (30 min)
+10. **Error Handling with try, except, and Exceptions** (25 min)
+11. **Working with Files, JSON, and Standard Modules** (30 min)
+12. **Object-Oriented Programming and Mini-Project** (35 min)
+
+## Web Development Essentials (12 lessons)
+1. **How the Web Works: URLs, DNS, and HTTP** (20 min) — Free Preview
+2. **HTML Document Anatomy and Core Elements** (20 min)
+3. **Semantic HTML and Web Accessibility** (25 min)
+4. **HTML Forms, Inputs, and Validation** (25 min)
+5. **CSS Fundamentals: Selectors, Cascade, and Specificity** (25 min)
+6. **The CSS Box Model, Spacing, and Sizing** (25 min)
+7. **Flexbox for One-Dimensional Layouts** (30 min)
+8. **CSS Grid for Two-Dimensional Layouts** (30 min)
+9. **Responsive Design and Media Queries** (25 min)
+10. **JavaScript Basics and the DOM** (30 min)
+11. **Events, Forms, and Dynamic UI State** (30 min)
+12. **Connecting Frontend and Backend with Fetch and Templates** (35 min)
+
+## Data Structures (12 lessons)
+1. **Asymptotic Analysis and Big-O Notation** (25 min) — Free Preview
+2. **Arrays, Dynamic Arrays, and Memory Layout** (25 min)
+3. **Two Pointers and Sliding Window Patterns** (30 min)
+4. **Linked Lists: Singly and Doubly Linked** (30 min)
+5. **Stacks (LIFO) and Monotonic Stack Patterns** (30 min)
+6. **Queues (FIFO), Deques, and Circular Buffers** (25 min)
+7. **Hash Tables, Hashing, and Sets** (35 min)
+8. **Recursion and Divide and Conquer** (30 min)
+9. **Trees and Binary Search Trees (BST)** (35 min)
+10. **Tree Traversals: DFS and BFS** (35 min)
+11. **Heaps and Priority Queues** (35 min)
+12. **Graphs, Representations, and Pathfinding Intro** (40 min)
