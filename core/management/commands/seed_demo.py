@@ -8,7 +8,7 @@ from challenges.models import Challenge
 from assessments.models import Assessment, Question
 from gamification.models import Achievement
 
-COURSE_LESSONS = {'python-foundations': [], 'web-development-essentials': [], 'data-structures': []}
+COURSE_LESSONS = {'python-foundations': [(1, 'Introduction to Python and How Programs Run', 20, True, '## Why Python?\nPython is a high-level, interpreted programming language designed for readability and rapid problem-solving. Rather than forcing you to manage raw memory addresses or write verbose boilerplate, Python lets you express ideas clearly in code that reads almost like structured English.\n\n## How the Python Interpreter Works\nWhen you run a Python file (for example `python app.py`), the interpreter reads your source code line by line, compiles it into intermediate bytecode, and executes it on the Python Virtual Machine (PVM).\n- Interactive mode (`python`): great for quick experiments and testing expressions one line at a time.\n- Script mode (`python script.py`): executes a saved `.py` file from top to bottom.\n\n## Writing Your First Program\n```python\n# Comments start with # and are ignored by Python\nprint("Welcome to SkillForge!")\nprint("2 + 3 =", 2 + 3)\n```\n\n## Common Pitfalls\n- Mixing inconsistent indentation (always use 4 spaces per block).\n- Forgetting quotation marks around text literals.\n\n## Practice Prompt\nWrite a small script that prints your name, your current learning goal, and the result of multiplying `12 * 7`.')], 'web-development-essentials': [], 'data-structures': []}
 
 
 class Command(BaseCommand):
