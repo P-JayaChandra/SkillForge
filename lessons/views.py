@@ -1,12 +1,24 @@
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import render
-from .models import Lesson
+from courses.models import Enrollment
+from .models import Lesson, LessonProgress
+
+
 @login_required
 def index(request):
-    qs=Lesson.objects.all()
-    if hasattr(Lesson, "owner_id"): qs=qs.filter(owner=request.user)
-    elif hasattr(Lesson, "user_id"): qs=qs.filter(user=request.user)
-    elif hasattr(Lesson, "student_id"): qs=qs.filter(student=request.user)
-    elif hasattr(Lesson, "instructor_id"): qs=qs.filter(instructor=request.user)
-    elif hasattr(Lesson, "author_id"): qs=qs.filter(author=request.user)
-    return render(request,"modules/lessons.html",{"items":qs[:100]})
+    enrolled_course_ids = set(
+        Enrollment.objects.filter(student=request.user).values_list("course_id", flat=True)
+    )
+    completed_ids = set(
+        LessonProgress.objects.filter(student=request.user).values_list("lesson_id", flat=True)
+    )
+    qs = Lesson.objects.filter(course__is_published=True).select_related("course")
+    return render(
+        request,
+        "modules/lessons.html",
+        {
+            "items": qs[:100],
+            "enrolled_course_ids": enrolled_course_ids,
+            "completed_ids": completed_ids,
+        },
+    )
