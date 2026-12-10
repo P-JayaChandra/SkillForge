@@ -7,3 +7,5 @@ class LearningActivity(models.Model):
     duration_minutes=models.PositiveIntegerField(default=0); points=models.PositiveIntegerField(default=0)
     occurred_at=models.DateTimeField(auto_now_add=True)
     class Meta: ordering=["-occurred_at"]
+    def __str__(self):
+        return f"{self.get_activity_type_display()}: {self.details}" if self.details else self.get_activity_type_display()
