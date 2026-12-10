@@ -1,9 +1,9 @@
 from django.contrib.auth.models import User
+from django.core.management import call_command
 from django.test import TestCase
 from django.urls import reverse
 from analytics.models import LearningActivity
 from courses.models import Course, Enrollment
-from courses.templatetags.course_extras import render_lesson
 from lessons.models import Lesson, LessonProgress
 
 
@@ -81,9 +81,31 @@ class CoursesLearningFlowTests(TestCase):
             2,
         )
 
+    def test_seed_demo_creates_lessons_for_courses(self):
+        call_command("seed_demo")
+        for slug in ["python-foundations", "web-development-essentials", "data-structures"]:
+            course = Course.objects.get(slug=slug)
+            self.assertGreaterEqual(course.lessons.count(), 12)
+            for lesson in course.lessons.all():
+                self.assertIn("## ", lesson.content)
+
     def test_render_lesson_escapes_html_and_formats_blocks(self):
+        from courses.templatetags.course_extras import render_lesson
+
         rendered = render_lesson("## Intro\nUse `<script>alert(1)</script>`\n- Item one\n```python\nx = 1\n```")
         self.assertIn("<h3>Intro</h3>", rendered)
         self.assertIn("<code>&lt;script&gt;alert(1)&lt;/script&gt;</code>", rendered)
         self.assertIn("<ul><li>Item one</li></ul>", rendered)
         self.assertIn("<pre><code>x = 1</code></pre>", rendered)
+
+    def test_duplicate_enrollment_is_idempotent_and_unpublished_returns_404(self):
+        self.client.force_login(self.student)
+        enroll_url = reverse("course_enroll", args=[self.course.slug])
+        self.client.post(enroll_url)
+        self.client.post(enroll_url)
+        self.assertEqual(Enrollment.objects.filter(student=self.student, course=self.course).count(), 1)
+
+        hidden = Course.objects.create(
+            title="Draft", slug="draft-course", description="Hidden", instructor=self.instructor, is_published=False
+        )
+        self.assertEqual(self.client.get(reverse("course_detail", args=[hidden.slug])).status_code, 404)
